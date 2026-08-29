@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Select Target Roles</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header-bar" id="global-header" style="display: none;">
+        <a href="skills.html" class="header-logo">SkillBridge</a>
+        <div class="header-user" id="header-user-status">
+            Loading profile...
+        </div>
+    </div>
+    <div class="container">
+        <h1>SkillBridge</h1>
+        <p class="subtitle">Bridge the gap between your skills and your dream career.</p>
+
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; font-weight: 600;">2. Select Target Job Roles</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Which career paths are you interested in analyzing? Select one or more roles below.
+        </p>
+
+        <!-- Roles Grid -->
+        <div id="roles-grid" class="roles-grid">
+            <!-- Dynamic Role Cards go here -->
+            <div style="text-align: center; grid-column: 1/-1; color: var(--text-secondary);">Loading roles...</div>
+        </div>
+
+        <div class="button-group">
+            <a href="skills.html" class="btn btn-secondary">&larr; Back to Skills</a>
+            <button id="analyze-btn" class="btn btn-primary btn-disabled" disabled>Analyze My Career Fit</button>
+        </div>
+    </div>
+
+    <script src="js/roles.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html>

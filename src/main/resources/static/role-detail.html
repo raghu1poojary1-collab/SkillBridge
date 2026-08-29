@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Role Detail</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header-bar" id="global-header" style="display: none;">
+        <a href="skills.html" class="header-logo">SkillBridge</a>
+        <div class="header-user" id="header-user-status">
+            Loading profile...
+        </div>
+    </div>
+    <div class="container">
+        <h1>SkillBridge</h1>
+        <p class="subtitle font-semibold" id="role-subtitle">Role Detail Analysis</p>
+
+        <!-- Role Heading & Match Info -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem;">
+            <h2 id="role-name-heading" style="font-size: 1.8rem; font-weight: 700;">Role Name</h2>
+            <div id="role-match-badge" style="font-size: 1.3rem; font-weight: 700; color: var(--primary-hover);">0% Match</div>
+        </div>
+
+        <!-- Strengths Section 🟢 -->
+        <div class="detail-section">
+            <h3 class="detail-section-title">
+                <span class="status-dot green"></span> Strengths (Intermediate+)
+            </h3>
+            <div id="strengths-list" class="skills-list">
+                <div style="color: var(--text-secondary); font-size: 0.95rem;">None recorded.</div>
+            </div>
+        </div>
+
+        <!-- Needs Improvement Section 🟡 -->
+        <div class="detail-section">
+            <h3 class="detail-section-title">
+                <span class="status-dot yellow"></span> Needs Improvement (Beginner)
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.75rem;">Click on a skill to expand practice projects and subtopics.</p>
+            <div id="improvements-list" class="skills-list">
+                <div style="color: var(--text-secondary); font-size: 0.95rem;">None recorded.</div>
+            </div>
+        </div>
+
+        <!-- Missing Section 🔴 -->
+        <div class="detail-section">
+            <h3 class="detail-section-title">
+                <span class="status-dot red"></span> Missing Skills
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.75rem;">Click on a skill to expand practice projects and subtopics.</p>
+            <div id="missing-list" class="skills-list">
+                <div style="color: var(--text-secondary); font-size: 0.95rem;">None recorded.</div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <a href="#" id="back-to-results-btn" class="btn btn-secondary">&larr; Back to Results</a>
+            <a href="skills.html" class="btn btn-secondary">Edit My Skills</a>
+        </div>
+    </div>
+
+    <script src="js/role-detail.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html>

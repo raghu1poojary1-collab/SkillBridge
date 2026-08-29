@@ -1,0 +1,13 @@
+John Doe
+Software Engineer
+Email: john.doe@example.com
+
+SUMMARY:
+Passionate Software Engineer with experience building scalable backend microservices and modern frontend user interfaces.
+
+EXPERIENCE:
+- Developed and maintained responsive web applications using React, HTML, CSS, and TypeScript.
+- Designed and optimized backend Rest APIs using Java and Spring Boot.
+- Managed relational databases and queried data using SQL.
+- Containerized development environments and deployed microservices using Docker.
+- Collaborated using Git for version control and continuous integration.

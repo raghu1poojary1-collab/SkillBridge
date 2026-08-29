@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Enter Your Skills</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header-bar" id="global-header" style="display: none;">
+        <a href="skills.html" class="header-logo">SkillBridge</a>
+        <div class="header-user" id="header-user-status">
+            Loading profile...
+        </div>
+    </div>
+    <div class="container">
+        <h1>SkillBridge</h1>
+        <p class="subtitle">Bridge the gap between your skills and your dream career.</p>
+        
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; font-weight: 600;">1. What skills do you have?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Type a skill name to add it to your profile. Set your level for each added skill.
+        </p>
+
+        <!-- Stage 11: Resume Upload Zone -->
+        <div id="upload-zone" class="upload-zone">
+            <div class="upload-zone-content">
+                <span class="upload-icon">📄</span>
+                <span class="upload-title">Drag & drop your resume here or click to upload</span>
+                <span class="upload-subtitle">Supports PDF and TXT formats</span>
+            </div>
+            <input type="file" id="resume-file-input" class="upload-hidden-input" accept=".pdf,.txt">
+            <div id="upload-loading-overlay" class="loading-overlay">
+                <div class="spinner"></div>
+                <div style="font-weight: 600; color: var(--text-primary);">Analyzing Resume...</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">Extracting skills matching our database</div>
+            </div>
+        </div>
+
+        <!-- Search input & Autocomplete dropdown -->
+        <div class="search-container">
+            <input type="text" id="skill-search" class="search-input" placeholder="e.g., JavaScript, Python, Docker..." autocomplete="off">
+            <div id="autocomplete-dropdown" class="autocomplete-dropdown"></div>
+        </div>
+
+        <!-- Selected Skills Container -->
+        <div id="chips-container" class="chips-container">
+            <span id="no-skills-msg" style="color: var(--text-secondary); font-size: 0.9rem; margin-left: 0.5rem;">No skills added yet.</span>
+        </div>
+
+        <div class="action-container">
+            <button id="submit-skills-btn" class="btn btn-primary btn-disabled" disabled>Next: Select Target Roles &rarr;</button>
+        </div>
+    </div>
+
+    <script src="js/skills.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html>

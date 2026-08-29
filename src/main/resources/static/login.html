@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Authenticate</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" style="max-width: 450px; margin-top: 4rem;">
+        <h1>SkillBridge</h1>
+        <p class="subtitle">Save your profile and track your progress across devices.</p>
+
+        <!-- Auth Tabs -->
+        <div class="auth-tabs">
+            <button id="tab-login" class="auth-tab active">Sign In</button>
+            <button id="tab-signup" class="auth-tab">Register</button>
+        </div>
+
+        <!-- Form fields -->
+        <div class="auth-form-group">
+            <label for="username" class="auth-label">Username</label>
+            <input type="text" id="username" class="search-input" placeholder="Enter username" autocomplete="off" style="margin-bottom: 1.25rem;">
+            
+            <label for="password" class="auth-label">Password</label>
+            <input type="password" id="password" class="search-input" placeholder="Enter password" style="margin-bottom: 1.5rem;">
+            
+            <!-- Alert message block -->
+            <div id="auth-alert" class="auth-alert"></div>
+
+            <button id="submit-auth-btn" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign In</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="skills.html" style="color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;" onmouseover="this.style.color='var(--primary-hover)'" onmouseout="this.style.color='var(--text-secondary)'">
+                &larr; Continue as Guest
+            </a>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

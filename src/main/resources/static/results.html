@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Career Fit Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header-bar" id="global-header" style="display: none;">
+        <a href="skills.html" class="header-logo">SkillBridge</a>
+        <div class="header-user" id="header-user-status">
+            Loading profile...
+        </div>
+    </div>
+    <div class="container">
+        <h1>SkillBridge</h1>
+        <p class="subtitle font-semibold">Your Career Fit Analysis Report</p>
+
+        <!-- Stage 6: Overall Readiness -->
+        <div class="readiness-section">
+            <div class="readiness-title">Overall Career Readiness</div>
+            <div id="readiness-percentage" class="readiness-value">0%</div>
+            <div class="progress-track">
+                <div id="readiness-progress-bar" class="progress-bar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Stage 12: User's Skills Profile List -->
+        <div class="readiness-section" style="text-align: left; margin-bottom: 2rem; padding: 1.5rem;">
+            <div class="readiness-title" style="font-size: 0.9rem; margin-bottom: 0.75rem; text-align: left;">👤 Your Skills Profile</div>
+            <div id="user-skills-list" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <div style="color: var(--text-secondary); font-size: 0.9rem;">Loading skills...</div>
+            </div>
+        </div>
+
+        <!-- Stage 6: Recommendation Callout -->
+        <div id="recommendation-container" style="display: none;">
+            <div class="recommendation-callout">
+                <div class="rec-header">
+                    <span>💡</span> Target Recommendation
+                </div>
+                <div id="rec-body" class="rec-body">
+                    <!-- Dynamic recommendation text -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage 6: Ranked Roles -->
+        <h2 style="font-size: 1.4rem; margin-bottom: 1rem; font-weight: 600;">Target Role Breakdown</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Click on any role card to view detailed strengths, needs improvement, and learning roadmaps.
+        </p>
+        <div id="ranked-roles-list" class="ranked-roles-list">
+            <!-- Dynamic Ranked Role Cards go here -->
+            <div style="text-align: center; color: var(--text-secondary);">Calculating career fit...</div>
+        </div>
+
+        <!-- Placeholder containers for future stages to avoid structural rewrite -->
+        <div id="stage8-priority-ranking"></div>
+        <div id="stage9-learning-roadmap"></div>
+        <div id="stage10-summary-panel"></div>
+
+        <div class="button-group">
+            <a href="roles.html" id="back-to-roles-btn" class="btn btn-secondary">&larr; Back to Roles</a>
+            <a href="skills.html" class="btn btn-secondary">Edit My Skills</a>
+        </div>
+    </div>
+
+    <script src="js/results.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html>

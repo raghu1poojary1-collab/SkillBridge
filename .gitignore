@@ -1,0 +1,8 @@
+/target/
+/maven/
+*.class
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
