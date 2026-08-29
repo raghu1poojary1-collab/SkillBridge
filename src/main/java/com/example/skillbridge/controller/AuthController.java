@@ -6,7 +6,6 @@ import com.example.skillbridge.model.UserSkillId;
 import com.example.skillbridge.repository.UserRepository;
 import com.example.skillbridge.repository.UserSkillRepository;
 import jakarta.servlet.http.Cookie;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -80,6 +79,25 @@ public class AuthController {
         return ResponseEntity.ok("Logged in successfully!");
     }
 
+    @PostMapping("/logout")
+    public ResponseEntity<?> logoutUser(HttpServletResponse response) {
+        // Clear SB_USER cookie
+        Cookie authCookie = new Cookie("SB_USER", "");
+        authCookie.setPath("/");
+        authCookie.setMaxAge(0);
+        authCookie.setHttpOnly(true);
+        response.addCookie(authCookie);
+
+        // Clear SB_SESSION cookie so guest user starts fresh
+        Cookie sessionCookie = new Cookie("SB_SESSION", "");
+        sessionCookie.setPath("/");
+        sessionCookie.setMaxAge(0);
+        sessionCookie.setHttpOnly(true);
+        response.addCookie(sessionCookie);
+
+        return ResponseEntity.ok("Logged out successfully!");
+    }
+
     @GetMapping("/status")
     public ResponseEntity<?> getAuthStatus(@CookieValue(value = "SB_USER", required = false) String username) {
         if (username == null || username.trim().isEmpty()) {
@@ -114,7 +132,6 @@ public class AuthController {
     }
 
     private Cookie cookieClean(Cookie cookie) {
-        // Safe utility to return clean cookies
         return cookie;
     }
 

@@ -233,18 +233,26 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then(res => {
             loadingOverlay.classList.remove('active');
-            fileInput.value = ''; // clear input
+            fileInput.value = '';
             if (!res.ok) {
                 return res.text().then(text => { throw new Error(text); });
             }
             return res.json();
         })
         .then(detectedSkills => {
-            if (detectedSkills.length === 0) {
+            if (!detectedSkills || detectedSkills.length === 0) {
                 alert('We could not detect any matching skills from your resume. Try adding them manually!');
                 return;
             }
 
+            // Clear all previously selected skills and chips
+            selectedSkills.clear();
+            const chipsContainer = document.getElementById('chips-container');
+            if (chipsContainer) {
+                chipsContainer.innerHTML = '<span id="no-skills-msg" style="color: var(--text-secondary); font-size: 0.9rem; margin-left: 0.5rem; display: none;">No skills added yet.</span>';
+            }
+
+            // Add newly detected skills
             let count = 0;
             detectedSkills.forEach(ds => {
                 if (!selectedSkills.has(ds.skillId)) {
@@ -255,13 +263,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (count > 0) {
                 alert(`Successfully matched and added ${count} new skills from your resume! Please verify and adjust your levels.`);
-            } else {
-                alert('All skills detected from your resume are already added to your list.');
             }
         })
         .catch(err => {
             loadingOverlay.classList.remove('active');
-            fileInput.value = ''; // clear input
+            fileInput.value = '';
             console.error('Resume upload failed:', err);
             alert('Failed to parse resume: ' + err.message);
         });
